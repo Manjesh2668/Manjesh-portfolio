@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A first portfolio project by Manjesh, a student learning HTML and CSS.">
+  <title>Projects | Manjesh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .projects-top {
+      padding: 42px 8% 62px;
+      background: linear-gradient(120deg, #e9f8f2, #f1effb, #fff8ee);
+    }
+
+    .projects-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 7px;
+      background: #20243a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .back-home:hover {
+      transform: translateY(-2px);
+      background: #44415f;
+    }
+
+    .projects-hero {
+      max-width: 1100px;
+      margin: 48px auto 0;
+    }
+
+    .projects-hero h1 {
+      margin: 15px 0;
+      color: #20243a;
+      font: 800 clamp(45px, 6vw, 72px)/1.04 var(--display);
+      letter-spacing: -3px;
+    }
+
+    .projects-hero h1 em,
+    .project-section-title em {
+      color: #6f61b5;
+      font: italic 400 1em var(--serif);
+    }
+
+    .projects-hero p {
+      max-width: 650px;
+      color: #6e7185;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .projects-wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 58px 7%;
+    }
+
+    .projects-wrap h2 {
+      color: #20243a;
+      font: 800 clamp(30px, 4vw, 44px)/1.12 var(--display);
+      letter-spacing: -2px;
+    }
+
+    .project-lead {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10%;
+      align-items: center;
+    }
+
+    .project-lead p,
+    .case-copy p {
+      color: #6e7185;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .feature-project {
+      overflow: hidden;
+      margin-top: 28px;
+      border: 1px solid #e8e5ed;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 18px 50px #30295710;
+    }
+
+    .feature-top {
+      display: flex;
+      justify-content: space-between;
+      padding: 17px 22px;
+      border-bottom: 1px solid #eeeaf4;
+      color: #756d93;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .feature-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8%;
+      padding: 32px;
+      align-items: center;
+    }
+
+    .feature-body h3 {
+      margin: 0 0 14px;
+      color: #20243a;
+      font: 800 35px/1.1 var(--display);
+      letter-spacing: -1.5px;
+    }
+
+    .feature-body h3 em {
+      color: #6f61b5;
+      font: italic 400 1em var(--serif);
+    }
+
+    .feature-body p {
+      color: #6e7185;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .tag-row span {
+      padding: 7px 10px;
+      border-radius: 20px;
+      background: #f0eff8;
+      color: #6657a8;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .preview {
+      min-height: 230px;
+      padding: 14px;
+      border: 1px solid #e8e5ed;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f8f6ff, #effaf5);
+    }
+
+    .preview-bar {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e4e5eb;
+    }
+
+    .preview-bar i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c7c5d2;
+    }
+
+    .preview-bar span {
+      margin-left: 8px;
+      color: #858298;
+      font-size: 8px;
+    }
+
+    .preview-content {
+      padding: 25px 10px;
+    }
+
+    .preview-content small {
+      color: #7d70bb;
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+
+    .preview-content strong {
+      display: block;
+      margin: 7px 0;
+      color: #20243a;
+      font: 800 27px var(--display);
+    }
+
+    .preview-content p {
+      color: #77758a;
+      font-size: 8px;
+    }
+
+    .feature-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 22px;
+      border-top: 1px solid #eeeaf4;
+      color: #77758a;
+      font-size: 8px;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .case-card {
+      padding: 21px;
+      border: 1px solid #e8e5ed;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fff, #f8f6ff);
+    }
+
+    .case-card:nth-child(3n) {
+      background: linear-gradient(145deg, #fff, #effaf5);
+    }
+
+    .case-card span {
+      color: #7865c4;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .case-card h3 {
+      margin: 13px 0 7px;
+      color: #20243a;
+      font: 800 15px var(--display);
+    }
+
+    .case-card p {
+      color: #6e7185;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .planned-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .planned-card {
+      padding: 19px;
+      border: 1px dashed #cfc9e4;
+      border-radius: 12px;
+      background: #fbfaff;
+    }
+
+    .planned-card span {
+      color: #7865c4;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+    }
+
+    .planned-card h3 {
+      margin: 12px 0 6px;
+      color: #20243a;
+      font: 700 14px var(--display);
+    }
+
+    .planned-card p {
+      color: #6e7185;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .planned-card b {
+      color: #758157;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .projects-callout {
+      padding: 23px 27px;
+      border-radius: 12px;
+      background: linear-gradient(110deg, #d8f5e9, #e5e0ff);
+    }
+
+    .projects-callout p {
+      margin: 0;
+      color: #41445b;
+      font: italic 17px/1.6 var(--serif);
+    }
+
+    .projects-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 7%;
+      border-top: 1px solid #e8e5ed;
+    }
+
+    .projects-footer p {
+      color: #727889;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .projects-footer a {
+      color: #6657a8;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .project-lead,
+      .feature-body {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .planned-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .projects-top {
+        padding: 32px 7% 45px;
+      }
+
+      .projects-hero {
+        margin-top: 38px;
+      }
+
+      .projects-hero h1 {
+        font-size: 43px;
+      }
+
+      .projects-wrap {
+        padding: 46px 7%;
+      }
+
+      .planned-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-body {
+        padding: 22px;
+      }
+
+      .feature-body h3 {
+        font-size: 30px;
+      }
+
+      .feature-bottom,
+      .projects-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="projects-top">
+    <div class="projects-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">M</span>
+        <span>MANJESH<span class="lime">.</span></span>
+      </a>
+
+      <a class="back-home" href="index.html">
+        <span aria-hidden="true">←</span> Back to Home
+      </a>
+    </div>
+
+    <div class="projects-hero">
+      <p class="eyebrow">MY WORK · BEGINNER PROJECTS</p>
+      <h1>Learning by<br><em>making things.</em></h1>
+      <p>
+        This page presents my first web project and the ideas I may explore next.
+        I’m at the beginning of my learning journey, so future concepts are
+        clearly marked as planned.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="projects-wrap">
+      <div class="section-label"><span>01</span> FEATURED PROJECT</div>
+
+      <div class="project-lead">
+        <h2 class="project-section-title">
+          A first project.<br><em>A place to grow.</em>
+        </h2>
+        <p>
+          This portfolio is my first project. It introduces me, shares what
+          I’m learning, and gives me a place to add real work as I make more pages.
+        </p>
+      </div>
+
+      <article class="feature-project">
+        <div class="feature-top">
+          <span>PROJECT 001 · COMPLETED STARTER</span>
+          <span>HTML + CSS</span>
+        </div>
+
+        <div class="feature-body">
+          <div>
+            <h3>Personal<br><em>Portfolio</em></h3>
+            <p>
+              I built this static website with HTML and CSS. The pages include
+              a home page, an About page, a Learning page, and this Projects page.
+              The site uses shared navigation so visitors can move between them.
+            </p>
+            <div class="tag-row">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>RESPONSIVE LAYOUT</span>
+              <span>FIRST PROJECT</span>
+            </div>
+          </div>
+
+          <div class="preview">
+            <div class="preview-bar">
+              <i></i><i></i><i></i>
+              <span>manjesh / portfolio</span>
+            </div>
+            <div class="preview-content">
+              <small>STUDENT · BEGINNER</small>
+              <strong>Learning today.<br>Building for tomorrow.</strong>
+              <p>A first step into making websites.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-bottom">
+          <span>Built while learning the basics</span>
+          <span>A work in progress · I’ll keep improving it</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="projects-wrap">
+      <div class="section-label"><span>02</span> PROJECT CASE STUDY</div>
+
+      <div class="project-lead">
+        <h2 class="project-section-title">
+          How this site<br><em>came together.</em>
+        </h2>
+        <p>
+          These notes describe the choices and learning goals behind this
+          starter portfolio. They reflect the project’s current scope,
+          not professional experience.
+        </p>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <span>PROJECT NOTE 01</span>
+          <h3>Purpose</h3>
+          <p>The portfolio introduces me and explains that I am beginning to learn web development.</p>
+          <p><strong>Focus:</strong> Keep the purpose clear.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 02</span>
+          <h3>Audience</h3>
+          <p>The page is written for people who want to learn who I am and what I am currently exploring.</p>
+          <p><strong>Focus:</strong> Write for a visitor.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 03</span>
+          <h3>Content order</h3>
+          <p>The home page introduces me before the detail pages share more information.</p>
+          <p><strong>Focus:</strong> Guide the reader.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 04</span>
+          <h3>Navigation</h3>
+          <p>Shared links connect the home, About, Learning, Projects, and Contact pages.</p>
+          <p><strong>Focus:</strong> Make pages easy to find.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 05</span>
+          <h3>HTML structure</h3>
+          <p>HTML elements organize the headings, paragraphs, links, and cards on each page.</p>
+          <p><strong>Focus:</strong> Use clear structure.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 06</span>
+          <h3>Page sections</h3>
+          <p>Sections separate the introduction, learning content, project details, and closing note.</p>
+          <p><strong>Focus:</strong> Group related content.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 07</span>
+          <h3>CSS styling</h3>
+          <p>CSS controls the colors, spacing, typography, cards, and responsive layout.</p>
+          <p><strong>Focus:</strong> Practice visual styling.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 08</span>
+          <h3>Color palette</h3>
+          <p>Soft green, lavender, cream, and dark text create a consistent visual identity.</p>
+          <p><strong>Focus:</strong> Use colors consistently.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 09</span>
+          <h3>Typography</h3>
+          <p>Display headings and readable body text help create a clear hierarchy.</p>
+          <p><strong>Focus:</strong> Support readability.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 10</span>
+          <h3>Card layout</h3>
+          <p>Cards present short pieces of information in a layout that is easy to scan.</p>
+          <p><strong>Focus:</strong> Organize information.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 11</span>
+          <h3>Responsive design</h3>
+          <p>Responsive rules adjust the layout on smaller screens.</p>
+          <p><strong>Focus:</strong> Consider phone visitors.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 12</span>
+          <h3>Page links</h3>
+          <p>Relative links connect HTML files in the same website folder.</p>
+          <p><strong>Focus:</strong> Check each destination.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 13</span>
+          <h3>Beginner honesty</h3>
+          <p>The content describes HTML and CSS as current learning areas rather than mastered skills.</p>
+          <p><strong>Focus:</strong> Represent progress honestly.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 14</span>
+          <h3>Project status</h3>
+          <p>This portfolio is identified as the first starter project.</p>
+          <p><strong>Focus:</strong> Describe its current scope.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 15</span>
+          <h3>Motion effects</h3>
+          <p>Subtle CSS effects add movement without taking attention away from text.</p>
+          <p><strong>Focus:</strong> Keep motion gentle.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 16</span>
+          <h3>Reduced motion</h3>
+          <p>A reduced-motion rule can limit animations for visitors who prefer less movement.</p>
+          <p><strong>Focus:</strong> Respect preferences.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 17</span>
+          <h3>File organization</h3>
+          <p>HTML pages share one stylesheet and stay together in the same folder.</p>
+          <p><strong>Focus:</strong> Keep files organized.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 18</span>
+          <h3>Review process</h3>
+          <p>The project can be opened in a browser and improved as I learn.</p>
+          <p><strong>Focus:</strong> Check the visible result.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 19</span>
+          <h3>Future updates</h3>
+          <p>New work can be added when I actually make more projects.</p>
+          <p><strong>Focus:</strong> Update with real work.</p>
+        </article>
+
+        <article class="case-card">
+          <span>PROJECT NOTE 20</span>
+          <h3>Next improvements</h3>
+          <p>The layout and content can change as I practice more HTML and CSS.</p>
+          <p><strong>Focus:</strong> Keep improving gradually.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="projects-wrap">
+      <div class="section-label"><span>03</span> IDEAS FOR FUTURE PROJECTS</div>
+
+      <div class="project-lead">
+        <h2 class="project-section-title">
+          Ideas to explore<br><em>as I learn.</em>
+        </h2>
+        <p>
+          These are possible practice projects, not completed work. I’ll add
+          them to the portfolio only after I build them.
+        </p>
+      </div>
+
+      <div class="planned-grid">
+        <article class="planned-card">
+          <span>IDEA 01 · PLANNED</span>
+          <h3>Student timetable</h3>
+          <p>A simple visual timetable that groups classes or study sessions into days.</p>
+          <b>Possible HTML and CSS practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 02 · PLANNED</span>
+          <h3>Reading list</h3>
+          <p>A page that organizes books or topics someone hopes to explore.</p>
+          <b>Possible list and card practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 03 · PLANNED</span>
+          <h3>Recipe page</h3>
+          <p>A clear recipe layout with ingredients and preparation steps.</p>
+          <b>Possible headings and lists practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 04 · PLANNED</span>
+          <h3>School club page</h3>
+          <p>A small information page for a club, its purpose, and activities.</p>
+          <b>Possible sections and navigation practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 05 · PLANNED</span>
+          <h3>Photo gallery</h3>
+          <p>A responsive image grid with helpful descriptions for each image.</p>
+          <b>Possible grid and image practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 06 · PLANNED</span>
+          <h3>Study notes</h3>
+          <p>A page that organizes notes by subject and topic.</p>
+          <b>Possible layout practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 07 · PLANNED</span>
+          <h3>Event information page</h3>
+          <p>A page with event details, schedule, and location information.</p>
+          <b>Possible content hierarchy practice</b>
+        </article>
+
+        <article class="planned-card">
+          <span>IDEA 08 · PLANNED</span>
+          <h3>Personal goals tracker</h3>
+          <p>A static visual list of goals and progress notes.</p>
+          <b>Possible card and styling practice</b>
+        </article>
+      </div>
+    </section>
+
+    <section class="projects-wrap">
+      <div class="projects-callout">
+        <p>
+          “Every project starts with a first version. I’ll keep learning,
+          practicing, and improving one step at a time.”
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="projects-footer">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">M</span>
+      <span>MANJESH<span class="lime">.</span></span>
+    </a>
+
+    <p>
+      Designed and built by <strong>Manjesh</strong><br>
+      <small>A student learning to build for the web.</small>
+    </p>
+
+    <a href="index.html">← BACK TO HOME</a>
+  </footer>
+</body>
+</html>

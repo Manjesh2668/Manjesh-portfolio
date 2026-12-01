@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manjesh's learning journey in HTML, CSS, and web development.">
+  <title>Learning Journey | Manjesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .learn-top {
+      padding: 55px 8%;
+      background: linear-gradient(120deg, #e9f8f2, #f1effb, #fff8ee);
+    }
+
+    .learn-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 7px;
+      background: #20243a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .back-home:hover {
+      transform: translateY(-2px);
+      background: #44415f;
+    }
+
+    .learn-title {
+      max-width: 1100px;
+      margin: 54px auto 0;
+    }
+
+    .learn-title h1 {
+      margin: 15px 0;
+      color: #20243a;
+      font: 800 clamp(45px, 6vw, 72px)/1.04 var(--display);
+      letter-spacing: -3px;
+    }
+
+    .learn-title h1 em {
+      color: #6f61b5;
+      font: italic 400 1em var(--serif);
+    }
+
+    .learn-title p {
+      max-width: 650px;
+      color: #6e7185;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .learn-content {
+      max-width: 1100px;
+      margin: auto;
+      padding: 58px 7%;
+    }
+
+    .learn-content h2 {
+      color: #20243a;
+      font: 800 clamp(32px, 4vw, 46px)/1.12 var(--display);
+      letter-spacing: -2px;
+    }
+
+    .learn-content h2 em {
+      color: #6f61b5;
+      font: italic 400 1em var(--serif);
+    }
+
+    .learn-lead {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10%;
+      align-items: center;
+    }
+
+    .learn-lead p {
+      color: #6e7185;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .lesson-card {
+      min-height: 220px;
+      padding: 20px;
+      border: 1px solid #e8e5ed;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fff, #f8f6ff);
+      box-shadow: 0 12px 30px #3029570c;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lesson-card:nth-child(3n + 2) {
+      background: linear-gradient(145deg, #fff, #effaf5);
+    }
+
+    .lesson-card:nth-child(3n) {
+      background: linear-gradient(145deg, #fff, #fff7ef);
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px #30295718;
+    }
+
+    .lesson-card h3 {
+      margin: 16px 0 7px;
+      color: #20243a;
+      font: 800 17px var(--display);
+    }
+
+    .lesson-card p {
+      color: #6e7185;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .lesson-no,
+    .lesson-practice {
+      color: #7865c4;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .lesson-practice {
+      display: block;
+      margin-top: 14px;
+      color: #728157;
+    }
+
+    .learn-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .learn-step {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #e8e5ed;
+      border-radius: 12px;
+    }
+
+    .learn-step span {
+      color: #7865c4;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .learn-step h3 {
+      color: #20243a;
+      font: 700 15px var(--display);
+    }
+
+    .learn-step p {
+      color: #6e7185;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .learn-callout {
+      padding: 24px 28px;
+      border-radius: 12px;
+      background: linear-gradient(110deg, #d8f5e9, #e5e0ff);
+    }
+
+    .learn-callout p {
+      margin: 0;
+      color: #41445b;
+      font: italic 18px/1.6 var(--serif);
+    }
+
+    .learn-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 7%;
+      border-top: 1px solid #e8e5ed;
+    }
+
+    .learn-footer p {
+      color: #727889;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .learn-footer a {
+      color: #6657a8;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .learn-lead {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .lesson-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .learn-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .learn-top {
+        padding: 35px 7%;
+      }
+
+      .learn-title {
+        margin-top: 40px;
+      }
+
+      .learn-title h1 {
+        font-size: 43px;
+      }
+
+      .learn-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="learn-top">
+    <div class="learn-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">M</span>
+        <span>MANJESH<span class="lime">.</span></span>
+      </a>
+
+      <a class="back-home" href="index.html">
+        <span aria-hidden="true">←</span>
+        Back to Home
+      </a>
+    </div>
+
+    <div class="learn-title">
+      <p class="eyebrow">MY LEARNING JOURNEY · BEGINNER</p>
+      <h1>Building the<br><em>foundations of the web.</em></h1>
+      <p>
+        I’m beginning to learn how websites are made. This page shares the
+        concepts I’m exploring, how I practice, and the steps I hope to take next.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="learn-content">
+      <div class="section-label"><span>01</span> WHERE I’M STARTING</div>
+
+      <div class="learn-lead">
+        <h2>Learn a concept.<br><em>Put it into practice.</em></h2>
+        <p>
+          I’m new to coding, so I’m starting with HTML and CSS. HTML gives a
+          page its structure, while CSS controls how that content looks. I’m
+          learning by making small changes and checking the result in a browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="learn-content">
+      <div class="section-label"><span>02</span> HTML FOUNDATIONS</div>
+      <h2>Structuring a<br><em>web page.</em></h2>
+
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 01</span>
+          <h3>Document structure</h3>
+          <p>A webpage begins with a document structure that tells the browser how to interpret the file.</p>
+          <span class="lesson-practice">Practice: identify the head and body areas in a sample page.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 02</span>
+          <h3>Headings</h3>
+          <p>Headings give a page a clear hierarchy and help readers scan its content.</p>
+          <span class="lesson-practice">Practice: organize a short page using a main heading and subheadings.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 03</span>
+          <h3>Paragraphs</h3>
+          <p>Paragraph elements group related sentences into readable blocks of text.</p>
+          <span class="lesson-practice">Practice: split a long description into shorter paragraphs.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 04</span>
+          <h3>Links</h3>
+          <p>Links connect pages and resources, helping visitors move around a website.</p>
+          <span class="lesson-practice">Practice: link the homepage to another HTML file in the same folder.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 05</span>
+          <h3>Images</h3>
+          <p>Images can add context to a page, and alternative text can describe them.</p>
+          <span class="lesson-practice">Practice: add an image with useful alternative text.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 06</span>
+          <h3>Lists</h3>
+          <p>Ordered and unordered lists organize related points in a simple format.</p>
+          <span class="lesson-practice">Practice: make a list of topics you want to learn.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 07</span>
+          <h3>Sections</h3>
+          <p>Sections divide a page into related areas, such as an introduction or projects.</p>
+          <span class="lesson-practice">Practice: divide a sample page into three meaningful sections.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 08</span>
+          <h3>Navigation</h3>
+          <p>Navigation links help visitors find the main pages on a site.</p>
+          <span class="lesson-practice">Practice: make links to Home, About, Learning, and Projects.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 09</span>
+          <h3>Semantic elements</h3>
+          <p>Semantic elements describe the role of content, such as header, main, and footer.</p>
+          <span class="lesson-practice">Practice: find the header, main content, and footer on a page.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 10</span>
+          <h3>Page metadata</h3>
+          <p>The head can contain the page title, character settings, and a description.</p>
+          <span class="lesson-practice">Practice: give each HTML page a clear and different title.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 11</span>
+          <h3>Forms basics</h3>
+          <p>Forms use labels and input fields to collect information from a visitor.</p>
+          <span class="lesson-practice">Practice: learn why labels help people understand form fields.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">HTML · TOPIC 12</span>
+          <h3>Accessible content</h3>
+          <p>Clear headings, link names, and image descriptions can make pages easier to use.</p>
+          <span class="lesson-practice">Practice: replace vague link text with a clear description.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="learn-content">
+      <div class="section-label"><span>03</span> CSS FOUNDATIONS</div>
+      <h2>Giving a page<br><em>its visual style.</em></h2>
+
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 01</span>
+          <h3>Selectors</h3>
+          <p>Selectors target the HTML elements that should receive a particular style.</p>
+          <span class="lesson-practice">Practice: style all paragraph text with one simple rule.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 02</span>
+          <h3>Colors</h3>
+          <p>Color choices can create contrast and guide attention through a page.</p>
+          <span class="lesson-practice">Practice: choose a background and text color with good contrast.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 03</span>
+          <h3>Typography</h3>
+          <p>Font family, size, weight, and line spacing affect how text feels to read.</p>
+          <span class="lesson-practice">Practice: make headings clearly different from paragraph text.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 04</span>
+          <h3>Spacing</h3>
+          <p>Margins and padding add space around elements and help layouts feel organized.</p>
+          <span class="lesson-practice">Practice: add padding inside a card and margin between cards.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 05</span>
+          <h3>Borders</h3>
+          <p>Borders and corner styles can define cards, buttons, and content areas.</p>
+          <span class="lesson-practice">Practice: give a card a soft border and rounded corners.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 06</span>
+          <h3>Flexbox</h3>
+          <p>Flexbox arranges items in rows or columns and helps align them.</p>
+          <span class="lesson-practice">Practice: place a logo and navigation links on one row.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 07</span>
+          <h3>CSS Grid</h3>
+          <p>Grid can arrange content into rows and columns, such as a group of cards.</p>
+          <span class="lesson-practice">Practice: make three project cards line up in a grid.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 08</span>
+          <h3>Responsive design</h3>
+          <p>Responsive styles help a page adapt to phones, tablets, and computers.</p>
+          <span class="lesson-practice">Practice: use a media query to change a layout on a narrow screen.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 09</span>
+          <h3>Hover states</h3>
+          <p>Hover styles give a small visual response when a visitor points to a link.</p>
+          <span class="lesson-practice">Practice: change a button color when the pointer is over it.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 10</span>
+          <h3>Transitions</h3>
+          <p>Transitions make changes in color or position feel smoother.</p>
+          <span class="lesson-practice">Practice: add a short transition to a button hover state.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 11</span>
+          <h3>Backgrounds</h3>
+          <p>Background colors and gradients can add depth while keeping content readable.</p>
+          <span class="lesson-practice">Practice: add a subtle gradient behind a section heading.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 12</span>
+          <h3>Motion preferences</h3>
+          <p>Reduced-motion settings can respect visitors who prefer less animation.</p>
+          <span class="lesson-practice">Practice: try a prefers-reduced-motion media query.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 13</span>
+          <h3>Reusable styles</h3>
+          <p>Classes let the same visual style be used by multiple elements.</p>
+          <span class="lesson-practice">Practice: create one card class and use it on several cards.</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">CSS · TOPIC 14</span>
+          <h3>CSS variables</h3>
+          <p>Variables can store colors and other values for consistent styling.</p>
+          <span class="lesson-practice">Practice: define an accent color once and reuse it in the stylesheet.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="learn-content">
+      <div class="section-label"><span>04</span> HOW I PRACTICE</div>
+
+      <div class="learn-lead">
+        <h2>Small steps.<br><em>Steady progress.</em></h2>
+        <p>
+          When I practice, I try to focus on one idea at a time. I change the
+          code, refresh the browser, and compare what changed. This helps me
+          connect the code with what I see on the page.
+        </p>
+      </div>
+
+      <div class="learn-steps">
+        <article class="learn-step">
+          <span>STEP 01</span>
+          <h3>Choose one idea</h3>
+          <p>Pick a small concept such as a heading, a link, or a color rule.</p>
+        </article>
+
+        <article class="learn-step">
+          <span>STEP 02</span>
+          <h3>Write an example</h3>
+          <p>Try the idea in a small page and save the file with the right name.</p>
+        </article>
+
+        <article class="learn-step">
+          <span>STEP 03</span>
+          <h3>Check the browser</h3>
+          <p>Open the page and see how the code appears on screen.</p>
+        </article>
+
+        <article class="learn-step">
+          <span>STEP 04</span>
+          <h3>Change one thing</h3>
+          <p>Make a small edit so it is easier to notice what changed.</p>
+        </article>
+
+        <article class="learn-step">
+          <span>STEP 05</span>
+          <h3>Fix and review</h3>
+          <p>Check for simple mistakes and make sure the links still work.</p>
+        </article>
+
+        <article class="learn-step">
+          <span>STEP 06</span>
+          <h3>Keep practicing</h3>
+          <p>Use the idea again in another small project or page.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="learn-content">
+      <div class="section-label"><span>05</span> PRACTICE IDEAS TO TRY</div>
+
+      <div class="learn-lead">
+        <h2>Turn ideas into<br><em>small exercises.</em></h2>
+        <p>
+          These are practice suggestions for building confidence with the
+          basics. They are ideas to try, not completed projects or skills
+          I am claiming to have mastered.
+        </p>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 01</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Build a welcome page</h3>
+            <p>Make a simple introduction with a title and a few paragraphs.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try one main heading and short supporting text.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 02</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Add page navigation</h3>
+            <p>Create links that help a visitor move around the portfolio.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try links to Home, About, Learning, and Projects.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 03</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Create a reading list</h3>
+            <p>Use a heading and a list to organize things you want to explore.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try an unordered list with several topics.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 04</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Design a profile card</h3>
+            <p>Place a name, description, and link inside a small visual card.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try padding, a border, and rounded corners.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 05</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Choose a color palette</h3>
+            <p>Pick a few coordinated colors and use them consistently.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try CSS variables for the main colors.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 06</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Style page headings</h3>
+            <p>Make the main heading and section headings easy to tell apart.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try different sizes, weight, and spacing.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 07</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Practice spacing</h3>
+            <p>Add room between elements so the page is easier to scan.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try changing margin and padding separately.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 08</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Build a two-column layout</h3>
+            <p>Place an introduction beside a supporting content card.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try Flexbox or CSS Grid.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 09</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Create a project card</h3>
+            <p>Show a project name, summary, and technologies used.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try making several cards align in a grid.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 10</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Adapt a phone layout</h3>
+            <p>Adjust a card grid so it works at a narrow screen width.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try a media query with one column.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 11</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Improve a button</h3>
+            <p>Make a link look like a button and give it a clear label.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try hover and keyboard focus styles.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 12</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Describe an image</h3>
+            <p>Add useful alternative text to an image that shares information.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try writing a short, meaningful alt description.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 13</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Add a page footer</h3>
+            <p>Create a footer with a short note and link back home.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try aligning the content neatly.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 14</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Use semantic sections</h3>
+            <p>Organize a page with header, navigation, main, and footer.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try choosing elements by their meaning.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 15</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Make a learning page</h3>
+            <p>List concepts you are currently studying.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Label your goals as goals, not achievements.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 16</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Write a project overview</h3>
+            <p>Introduce a small project and describe what you practiced.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Try a clear heading and concise paragraphs.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 17</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Use a gentle gradient</h3>
+            <p>Add a subtle background gradient behind a section.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Check that the text stays easy to read.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 18</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Try a small animation</h3>
+            <p>Add a gentle effect that does not distract from the page.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Include a reduced-motion preference.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 19</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Check every link</h3>
+            <p>Test the menu and buttons to make sure each opens the intended page.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Check the spelling of the linked filename.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 20</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Review on mobile</h3>
+            <p>Look for overflow, tiny text, or cramped content at a narrow width.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Adjust spacing and layout for small screens.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 21</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Make a contact section</h3>
+            <p>Create a short closing area with safe, appropriate links.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Do not publish private information.</span>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-card-head">
+            <span class="lesson-no">PRACTICE 22</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>Improve an older page</h3>
+            <p>Return to a previous page and make one clear improvement.</p>
+          </div>
+          <div class="lesson-card-footer">
+            <span class="lesson-practice">Change one thing, save, and compare the result.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="learn-content">
+      <div class="section-label"><span>06</span> MY NEXT LEARNING GOALS</div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <span class="lesson-no">NEXT STEP 01</span>
+          <h3>Practice the basics</h3>
+          <p>Continue working with HTML and CSS and become more comfortable editing code.</p>
+          <span class="lesson-practice">A learning goal</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">NEXT STEP 02</span>
+          <h3>Build small projects</h3>
+          <p>Use what I learn to make simple pages and practice different layouts.</p>
+          <span class="lesson-practice">A learning goal</span>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-no">NEXT STEP 03</span>
+          <h3>Improve this portfolio</h3>
+          <p>Add projects and update this website as I learn new ideas.</p>
+          <span class="lesson-practice">Ongoing</span>
+        </article>
+      </div>
+
+      <div class="learn-callout">
+        <p>
+          “You don’t need to know everything before you begin.
+          Start with one idea, practice it, and build from there.”
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="learn-footer">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">M</span>
+      <span>MANJESH<span class="lime">.</span></span>
+    </a>
+
+    <p>
+      Designed and built by <strong>Manjesh</strong><br>
+      <small>A student learning to build for the web.</small>
+    </p>
+
+    <a href="index.html">← BACK TO HOME</a>
+  </footer>
+</body>
+</html>

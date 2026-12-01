@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Manjesh, a student beginning his web development journey.">
+  <title>About Me | Manjesh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .about-top {
+      padding: 55px 8%;
+      background: linear-gradient(120deg, #e9f8f2, #f1effb, #fff8ee);
+    }
+
+    .about-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 7px;
+      background: #20243a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .back-home:hover {
+      transform: translateY(-2px);
+      background: #44415f;
+    }
+
+    .about-title {
+      max-width: 1100px;
+      margin: 54px auto 0;
+    }
+
+    .about-title h1 {
+      margin: 15px 0;
+      color: #20243a;
+      font: 800 clamp(45px, 6vw, 72px)/1.04 var(--display);
+      letter-spacing: -3px;
+    }
+
+    .about-title h1 em {
+      color: #6f61b5;
+      font: italic 400 1em var(--serif);
+    }
+
+    .about-title p {
+      max-width: 650px;
+      color: #6e7185;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .about-content {
+      max-width: 1100px;
+      margin: auto;
+      padding: 58px 7%;
+    }
+
+    .about-content h2 {
+      color: #20243a;
+      font: 800 clamp(32px, 4vw, 46px)/1.12 var(--display);
+      letter-spacing: -2px;
+    }
+
+    .about-content h2 em {
+      color: #6f61b5;
+      font: italic 400 1em var(--serif);
+    }
+
+    .about-lead {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10%;
+      align-items: center;
+    }
+
+    .about-lead p {
+      color: #6e7185;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .about-card {
+      min-height: 210px;
+      padding: 20px;
+      border: 1px solid #e8e5ed;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fff, #f8f6ff);
+      box-shadow: 0 12px 30px #3029570c;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-card:nth-child(3n + 2) {
+      background: linear-gradient(145deg, #fff, #effaf5);
+    }
+
+    .about-card:nth-child(3n) {
+      background: linear-gradient(145deg, #fff, #fff7ef);
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px #30295718;
+    }
+
+    .about-card h3 {
+      margin: 16px 0 7px;
+      color: #20243a;
+      font: 800 17px var(--display);
+    }
+
+    .about-card p {
+      color: #6e7185;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .about-no,
+    .about-note {
+      color: #7865c4;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .about-note {
+      display: block;
+      margin-top: 14px;
+      color: #728157;
+    }
+
+    .about-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .about-step {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #e8e5ed;
+      border-radius: 12px;
+    }
+
+    .about-step span {
+      color: #7865c4;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .about-step h3 {
+      color: #20243a;
+      font: 700 15px var(--display);
+    }
+
+    .about-step p {
+      color: #6e7185;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .about-callout {
+      padding: 24px 28px;
+      border-radius: 12px;
+      background: linear-gradient(110deg, #d8f5e9, #e5e0ff);
+    }
+
+    .about-callout p {
+      margin: 0;
+      color: #41445b;
+      font: italic 18px/1.6 var(--serif);
+    }
+
+    .about-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 7%;
+      border-top: 1px solid #e8e5ed;
+    }
+
+    .about-footer p {
+      color: #727889;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .about-footer a {
+      color: #6657a8;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .about-lead {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-top {
+        padding: 35px 7%;
+      }
+
+      .about-title {
+        margin-top: 40px;
+      }
+
+      .about-title h1 {
+        font-size: 43px;
+      }
+
+      .about-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="about-top">
+    <div class="about-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">M</span>
+        <span>MANJESH<span class="lime">.</span></span>
+      </a>
+
+      <a class="back-home" href="index.html">
+        <span aria-hidden="true">←</span> Back to Home
+      </a>
+    </div>
+
+    <div class="about-title">
+      <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
+      <h1>Starting small.<br><em>Thinking big.</em></h1>
+      <p>
+        I’m Manjesh, a student beginning my journey into web development.
+        I’m learning how websites are made and using this portfolio to share
+        my starting point and what I hope to learn next.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-content">
+      <div class="section-label"><span>01</span> MY STORY SO FAR</div>
+
+      <div class="about-lead">
+        <h2>New to coding.<br><em>Ready to learn.</em></h2>
+        <p>
+          I’m currently learning the foundations of making websites. HTML
+          helps organize a page’s content, and CSS lets me shape how that
+          page looks. I’m starting with the basics and practicing by making
+          small changes, then checking the results in a browser.
+        </p>
+      </div>
+
+      <div class="about-lead">
+        <h2>A first step<br><em>on the web.</em></h2>
+        <p>
+          This portfolio is my first web project. It gives me a place to
+          introduce myself, share what I’m learning, and keep improving as
+          I practice. I’m a beginner, so I want the page to reflect where
+          I am honestly.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-content">
+      <div class="section-label"><span>02</span> HOW I LIKE TO LEARN</div>
+
+      <div class="about-lead">
+        <h2>Curiosity first.<br><em>Practice next.</em></h2>
+        <p>
+          When I start learning something new, I want to understand what each
+          part does. Then I can try it in a small example and see how it
+          changes the page. My aim is to keep learning at a steady pace and
+          be honest about what I have learned so far.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 01</span>
+          <h3>Start with the basics</h3>
+          <p>I’m beginning with HTML and CSS so I can understand the building blocks used in a website.</p>
+          <span class="about-note">Build a clear foundation</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 02</span>
+          <h3>Stay curious</h3>
+          <p>I want to keep asking how a page is structured and why a style changes what I see.</p>
+          <span class="about-note">Ask and explore</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 03</span>
+          <h3>Practice by making</h3>
+          <p>Trying a small piece of code helps me connect a new idea with a real result.</p>
+          <span class="about-note">Learn by doing</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 04</span>
+          <h3>Take one step</h3>
+          <p>Learning a few concepts at a time gives me room to understand them properly.</p>
+          <span class="about-note">Steady progress</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 05</span>
+          <h3>Notice the details</h3>
+          <p>Headings, spacing, colors, and links all help make a page easier to explore.</p>
+          <span class="about-note">Observe carefully</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 06</span>
+          <h3>Keep it honest</h3>
+          <p>I’m still a beginner, so I describe my skills as things I’m learning.</p>
+          <span class="about-note">Share truthfully</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 07</span>
+          <h3>Learn from changes</h3>
+          <p>When I edit a page, I can compare the new result with what I had before.</p>
+          <span class="about-note">Review the result</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 08</span>
+          <h3>Make things clearer</h3>
+          <p>I want my pages to be easy to read, navigate, and understand.</p>
+          <span class="about-note">Think about visitors</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 09</span>
+          <h3>Be patient</h3>
+          <p>Some parts of coding take practice. I can revisit them and try again.</p>
+          <span class="about-note">Try again</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 10</span>
+          <h3>Build confidence</h3>
+          <p>Small examples help me become more comfortable with the code and tools.</p>
+          <span class="about-note">Small wins</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 11</span>
+          <h3>Improve gradually</h3>
+          <p>I can make one useful improvement at a time instead of changing everything.</p>
+          <span class="about-note">One improvement</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 12</span>
+          <h3>Keep learning</h3>
+          <p>There are many web topics I have not explored yet, and I’m looking forward to them.</p>
+          <span class="about-note">Stay open to ideas</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 13</span>
+          <h3>Use feedback</h3>
+          <p>Feedback can help me notice something I might not see on my own.</p>
+          <span class="about-note">Listen and learn</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 14</span>
+          <h3>Focus on readability</h3>
+          <p>Clear text and thoughtful spacing can make a page more comfortable to use.</p>
+          <span class="about-note">Make it readable</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 15</span>
+          <h3>Try different layouts</h3>
+          <p>A page can be arranged in different ways depending on its content.</p>
+          <span class="about-note">Explore layouts</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 16</span>
+          <h3>Check small screens</h3>
+          <p>A website should remain usable when someone visits on a phone.</p>
+          <span class="about-note">Think responsively</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 17</span>
+          <h3>Use meaningful links</h3>
+          <p>Link text should help visitors understand where a click will take them.</p>
+          <span class="about-note">Guide visitors</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 18</span>
+          <h3>Keep pages organized</h3>
+          <p>Clear sections can help visitors find information without searching too hard.</p>
+          <span class="about-note">Create structure</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 19</span>
+          <h3>Return to earlier work</h3>
+          <p>Looking at an old page can show me what I have learned since making it.</p>
+          <span class="about-note">See the progress</span>
+        </article>
+
+        <article class="about-card">
+          <span class="about-no">MY APPROACH · 20</span>
+          <h3>Keep building</h3>
+          <p>As I learn more, I can add real projects and new skills to this portfolio.</p>
+          <span class="about-note">Grow over time</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-content">
+      <div class="section-label"><span>03</span> WHAT I’M FOCUSING ON</div>
+
+      <div class="about-lead">
+        <h2>Learning the<br><em>building blocks.</em></h2>
+        <p>
+          My current focus is on the basic tools used to make a webpage.
+          I’m not claiming professional experience; these are the areas
+          I’m beginning to explore and practice.
+        </p>
+      </div>
+
+      <div class="about-steps">
+        <article class="about-step">
+          <span>01 / STRUCTURE</span>
+          <h3>HTML</h3>
+          <p>Practice headings, paragraphs, links, lists, and sections to organize content clearly.</p>
+        </article>
+
+        <article class="about-step">
+          <span>02 / DESIGN</span>
+          <h3>CSS</h3>
+          <p>Explore colors, typography, spacing, layouts, and simple responsive styles.</p>
+        </article>
+
+        <article class="about-step">
+          <span>03 / PRACTICE</span>
+          <h3>Small projects</h3>
+          <p>Use what I learn to build pages and improve them one step at a time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-content">
+      <div class="section-label"><span>04</span> WHAT’S NEXT FOR ME</div>
+
+      <div class="about-lead">
+        <h2>My next<br><em>learning steps.</em></h2>
+        <p>
+          I want to keep practicing the fundamentals and build a few small
+          projects. As I learn more, I’ll add genuine work to this portfolio
+          and update it to show my progress.
+        </p>
+      </div>
+
+      <div class="about-steps">
+        <article class="about-step">
+          <span>NEXT STEP 01</span>
+          <h3>Practice regularly</h3>
+          <p>Keep writing HTML and CSS and become more comfortable editing my pages.</p>
+        </article>
+
+        <article class="about-step">
+          <span>NEXT STEP 02</span>
+          <h3>Make more pages</h3>
+          <p>Try different layouts and topics so I can practice the basics in new ways.</p>
+        </article>
+
+        <article class="about-step">
+          <span>NEXT STEP 03</span>
+          <h3>Update this site</h3>
+          <p>Add new projects and skills here when I have learned and practiced them.</p>
+        </article>
+      </div>
+
+      <div class="about-callout">
+        <p>
+          “You don’t have to know everything to begin.
+          You just have to be willing to start.”
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="about-footer">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">M</span>
+      <span>MANJESH<span class="lime">.</span></span>
+    </a>
+
+    <p>
+      Designed and built by <strong>Manjesh</strong><br>
+      <small>A student learning to build for the web.</small>
+    </p>
+
+    <a href="index.html">← BACK TO HOME</a>
+  </footer>
+</body>
+</html>
